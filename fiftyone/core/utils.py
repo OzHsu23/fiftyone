@@ -231,7 +231,7 @@ def stream_objects(objects):
     # Look at pydoc.pager() for inspiration?
     p = subprocess.Popen(
         ["less", "-F", "-R", "-S", "-X", "-K"],
-        shell=True,
+        shell=False,
         stdin=subprocess.PIPE,
     )
 
