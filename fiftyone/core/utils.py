@@ -218,33 +218,6 @@ def _split_frame_fields_dict(fields):
     return sample_fields, frame_fields
 
 
-def stream_objects(objects):
-    """Streams the iterable of objects to stdout via ``less``.
-
-    The output can be interactively traversed via scrolling and can be
-    terminated via keyboard interrupt.
-
-    Args:
-        objects: an iterable of objects that can be printed via ``str(obj)``
-    """
-    # @todo support Windows and other environments without `less`
-    # Look at pydoc.pager() for inspiration?
-    p = subprocess.Popen(
-        ["less", "-F", "-R", "-S", "-X", "-K"],
-        shell=True,
-        stdin=subprocess.PIPE,
-    )
-
-    try:
-        with io.TextIOWrapper(p.stdin, errors="backslashreplace") as pipe:
-            for obj in objects:
-                pipe.write(str(obj) + "\n")
-
-        p.wait()
-    except (KeyboardInterrupt, OSError):
-        pass
-
-
 def indent_lines(s, indent=4, skip=0):
     """Indents the lines in the given string.
 
